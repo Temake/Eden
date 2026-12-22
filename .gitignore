@@ -1,0 +1,17 @@
+# Installed skills are recorded in skills-lock.json
+.agents/
+.codex/
+.env
+.env.*
+*.p12
+*.dpapi
+*.keystore
+*.jks
+*.pem
+key.properties
+*.apk
+*.aab
+*.part
+*.log
+staging/release.js
+.kotlin/

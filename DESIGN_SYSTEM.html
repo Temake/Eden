@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden · Design system</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400&display=swap">
+<style>
+:root {
+  --paper:#F6F9F4; --surface:#FFFFFF; --ink:#142013; --muted:#4D604C;
+  --line:#D9E4D6; --edge:#70816D; --primary:#39FF14; --on-primary:#0D2109; --action:#20651A;
+  --soft:#DFF9D8; --accent:#FFDB8A; --on-accent:#432D00; --danger:#AC2A37;
+  --body:"Hanken Grotesk",Arial,sans-serif;
+  --display:"Playfair Display",Georgia,serif;
+}
+:root.dark {
+  color-scheme:dark;
+  --paper:#0C120D; --surface:#172019; --ink:#F2F9EF; --muted:#B6C9B6;
+  --line:#354536; --edge:#849D84; --primary:#39FF14; --on-primary:#0D2109; --action:#87F974;
+  --soft:#1D4021; --accent:#FFDB8A; --on-accent:#432D00; --danger:#FFABB2;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+main,header {width:min(1140px,92%);margin:auto}
+header,nav,.row,.action,.tag {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between {justify-content:space-between}
+header {padding:22px 0}
+nav {gap:24px;font-size:14px;font-weight:600}
+a {color:var(--action);text-underline-offset:4px}
+nav a {color:var(--muted);text-decoration:none}
+nav a:hover {text-decoration:underline}
+.logo {font:400 34px var(--display);letter-spacing:-.5px;color:var(--action);gap:7px}
+.logo svg {width:36px;height:36px}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-family:var(--display);font-weight:400}
+h1 {font-size:clamp(46px,6.4vw,86px);line-height:1.1;letter-spacing:-.015em}
+h2 {font-size:clamp(32px,4vw,46px);line-height:1.2;letter-spacing:-.01em}
+h3 {font-size:20px;line-height:26px}
+p,small {color:var(--muted)}
+small,.small {font-size:14px;line-height:20px}
+.eyebrow {font:700 12px/16px var(--body);text-transform:uppercase;letter-spacing:.14em}
+.hero {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;border-radius:28px;padding:clamp(24px,5vw,64px);background:#102314;color:#F5FFF2;position:relative;overflow:hidden}
+.hero>div {position:relative}
+.hero .eyebrow {color:var(--primary);margin-bottom:22px}
+.hero p {color:#CEE1CB;max-width:390px;margin-top:20px;font-size:17px}
+.orbit {position:absolute;width:540px;height:540px;right:-40px;top:-60px;border-radius:50%;border:1px solid #ffffff30;box-shadow:0 0 0 34px #ffffff08,0 0 0 70px #ffffff08,0 0 0 106px #ffffff08}
+.card {border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:24px;color:var(--ink);min-width:0}
+.stack {display:flex;flex-direction:column;gap:16px}
+.hero .card {box-shadow:0 16px 40px #041F0829;max-width:410px;width:100%;justify-self:center}
+.verse {font-size:var(--reading,22px);line-height:1.65}
+sup {font:600 13px var(--body);color:var(--action);margin-right:6px}
+section {padding:48px 0;border-bottom:1px solid var(--line)}
+.intro {margin:8px 0 24px;max-width:72ch}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+button,input,select {font:inherit;color:inherit;accent-color:var(--action)}
+button,select {cursor:pointer}
+button,.action,select,input[type=search] {background:transparent;border:1px solid var(--edge);border-radius:12px;min-height:48px;padding:10px 16px;font-weight:600;font-size:15px}
+button {display:inline-flex;justify-content:center;align-items:center;gap:8px}
+button:hover:enabled {background:var(--soft);color:var(--ink)}
+button:active:enabled {transform:scale(.98)}
+button:disabled {opacity:.45;cursor:default}
+:focus-visible {outline:3px solid var(--action);outline-offset:3px}
+.primary {background:var(--primary);color:var(--on-primary);border-color:var(--action)}
+.primary:hover:enabled {background:var(--primary);color:var(--on-primary);filter:brightness(.93)}
+.quiet {border-color:transparent;color:var(--action)}
+.danger {color:var(--danger)}
+.tag {border-radius:100px;font-size:13px;font-weight:600;background:var(--soft);color:var(--action);padding:6px 12px;width:fit-content}
+.warn {background:var(--accent);color:var(--on-accent)}
+.palette,.icons {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.swatch,.glyph {border:1px solid var(--line);background:var(--surface);border-radius:14px;flex-direction:column;padding:8px 8px 14px;gap:4px;font-size:14px}
+.chip {height:84px;width:100%;border-radius:9px;border:1px solid #81818130;margin-bottom:8px}
+code {font:13px/20px Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.spec {display:grid;grid-template-columns:1fr 2fr;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.spec small {display:block}
+.glyph {display:flex;align-items:center;text-align:center;gap:10px;padding:20px 4px}
+.icon {display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none}
+.icon svg {width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.glyph .icon {color:var(--action)}
+.track {height:8px;border-radius:8px;background:var(--soft);position:relative}
+.track span {display:block;background:var(--primary);box-shadow:inset 0 0 0 1px var(--action);height:100%;border-radius:8px}
+.track:after {content:"";position:absolute;left:50%;top:-3px;height:14px;border-left:2px solid var(--ink)}
+input[type=range] {width:100%;min-height:36px;margin:0}
+input[type=checkbox] {width:20px;height:20px}
+label.row {min-height:48px}
+.tabs {display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px}
+.tabs button {font-size:12px;flex-direction:column;gap:4px;padding:6px;border:0;color:var(--muted)}
+[aria-pressed=true],.tabs button[aria-pressed=true] {background:var(--soft);color:var(--action)}
+[hidden] {display:none!important}
+#toast {position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;z-index:2}
+#toast:empty {display:none}
+footer {padding:30px 0 60px}
+@media(max-width:850px){
+  .palette,.icons {grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav {order:3;width:100%;gap:16px}
+  .hero,.grid {grid-template-columns:1fr}
+  .hero .card {max-width:none}
+}
+@media(max-width:520px){
+  .palette,.icons {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec {grid-template-columns:1fr;gap:6px}
+  .hero {padding:22px 16px;gap:24px}
+  .card {padding:16px}
+  section {padding:32px 0}
+  .tabs {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+  button {transition:background-color .15s,transform .15s}
+  .track span {transition:width .2s}
+}
+@media print {section,.card,.spec {break-inside:avoid} nav,#theme {display:none} * {print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row logo"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M18 34C5 32 2 25 2 12c11 1 17 7 16 22M22 34c13-2 16-9 16-22-11 1-17 7-16 22M20 19C13 13 16 6 20 2c5 5 7 11 0 17"/></svg>Eden</div>
+  <nav><a href="#colour">Colour</a><a href="#type">Typography</a><a href="#icons">Icons</a><a href="#components">Components</a><a href="#patterns">Patterns</a><a href="#layout">Layout</a></nav>
+  <button id="theme">Dark mode</button>
+</header>
+<main>
+<div class="hero">
+  <i class="orbit"></i>
+  <div><div class="eyebrow">Eden / Android</div><h1>Design system</h1>
+  <p>Give scripture room to breathe. Keep the clock in view without letting it take over the page.</p></div>
+  <div class="card stack">
+    <div class="row between"><strong>Psalm 23</strong><span class="tag">KJV</span></div>
+    <div class="verse"><sup>1</sup>The LORD is my shepherd; I shall not want.</div>
+    <div class="track"><span style="width:40%"></span></div>
+    <div class="row between small"><strong>12 of 30 minutes</strong><small>3 min to halfway</small></div>
+    <button class="primary" id="continue" data-icon="Bible">Continue reading</button>
+  </div>
+</div>
+<section id="colour">
+  <h2>Colour</h2>
+  <p class="intro">Select a swatch to copy its hex value. Switch themes to see the matching roles in dark mode.</p>
+  <div class="palette" id="palette"></div>
+  <p class="intro small">Use Ink and Muted on Paper or Surface. Use Primary for filled actions and progress, On primary for button text and Action ink for links, focus rings and icons. Pair Amber with On amber. Reserve Red for destructive actions and errors. Lines separate content. Use Control for input borders.</p>
+</section>
+<section id="type">
+  <h2>Typography</h2>
+  <p class="intro">Playfair Display for headings. Hanken Grotesk for scripture, navigation, controls and timers. Sizes below use Flutter logical pixels at the default text scale.</p>
+  <div id="samples"></div>
+</section>
+<section id="icons">
+  <h2>Hugeicons</h2>
+  <p class="intro">Stroke Rounded · 24 × 24 · 1.7 stroke. Use 20 for inline actions. Give each action a 48 × 48 touch area and a spoken label.</p>
+  <div class="icons" id="glyphs"></div>
+  <p class="intro small" id="iconStatus">Local outline previews. Hugeicons load when connected.</p>
+  <a href="https://pub.dev/packages/hugeicons">Flutter package and licence</a>
+</section>
+<section id="components">
+  <h2>Components</h2>
+  <p class="intro">Use one primary action per decision. Show Emergency exit once half the reading goal is reached.</p>
+  <div class="grid">
+    <div class="card stack">
+      <h3>Daily goal</h3>
+      <div class="row" id="durations"><button>10 min</button><button>15 min</button><button aria-pressed="true">30 min</button><button>60 min</button></div>
+      <p id="goalHint"></p>
+      <input type="search" id="search" aria-label="Search apps" placeholder="Search apps">
+      <div id="apps"></div>
+      <small id="selection" aria-live="polite"></small>
+      <button id="save" class="primary">Preview my plan</button>
+    </div>
+    <div class="card stack">
+      <h3>Actions and feedback</h3>
+      <div class="row"><button class="primary" id="open" data-icon="Bible">Open Bible</button><button id="edit">Change goal</button></div>
+      <div class="row"><button disabled>End session</button></div>
+      <div class="row"><span class="tag">Tracking on</span><span class="tag warn">Reminders only</span></div>
+      <div class="stack"><strong class="danger">Tracking paused</strong><p>Eden can't count app time. Your reading progress is saved.</p></div>
+      <h3>Bottom navigation</h3>
+      <div class="tabs" id="tabs"></div>
+      <small>Keep all four labels visible. The active tab uses a tinted background and a selected state.</small>
+    </div>
+  </div>
+</section>
+<section id="patterns">
+  <h2>Reading and app limits</h2>
+  <p class="intro">Move the timer to preview the prompt, halfway choice and full release. The minimum stays at half of the daily goal.</p>
+  <div class="grid">
+    <div class="card stack" id="reader">
+      <div class="row between"><strong>Psalm 23 · KJV</strong><div class="row"><button id="smaller" aria-label="Decrease scripture size">A−</button><button id="larger" aria-label="Increase scripture size">A+</button></div></div>
+      <div class="verse"><sup>1</sup>The LORD is my shepherd; I shall not want.</div>
+      <div class="verse"><sup>2</sup>He maketh me to lie down in green pastures: he leadeth me beside the still waters.</div>
+      <label for="minutes" id="progress"></label>
+      <input type="range" min="0" max="60" value="24" id="minutes">
+      <small>Preview in 30-second steps. The live timer counts exact elapsed time.</small>
+    </div>
+    <div class="stack card">
+      <span class="tag" id="state"></span>
+      <div aria-live="polite" class="stack"><h2 id="message"></h2><p id="detail"></p></div>
+      <div class="track"><span id="fill"></span></div>
+      <button id="read" class="primary">Continue reading</button>
+      <button id="end">End session</button>
+      <button id="emergency" hidden class="danger quiet">Emergency exit</button>
+      <button id="reset" class="quiet">Reset preview</button>
+    </div>
+  </div>
+</section>
+<section id="layout">
+  <h2>Layout and behaviour</h2>
+  <p class="intro">Use a 4 dp base unit. Keep primary controls within thumb reach and let text wrap before reducing its size.</p>
+  <div class="grid">
+    <div class="card stack"><h3>Spacing · dp</h3><div id="spacing" class="stack"></div></div>
+    <div class="card stack"><h3>Shape and depth</h3>
+      <p>12 dp corners on buttons and fields. 20 dp on cards. 28 dp on the top corners of sheets. Rounded ends on progress tracks and status labels.</p>
+      <p>Use a 1 dp divider on cards. Keep reading surfaces flat. Reserve shadows for floating prompts and sheets.</p>
+      <h3>Motion</h3><p>150 ms for control feedback. 200 ms for progress and transitions. Respect reduced motion and keep the reading timer independent of animation.</p>
+    </div>
+  </div>
+  <div id="rules"></div>
+</section>
+<footer class="small">Eden · Android design reference · <a href="#colour">Back to colour</a> · <a href="SCREEN_COPY.md">Screen copy</a> · <a href="PRD.md">Product requirements</a></footer>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const byId = id => document.getElementById(id);
+let toastTimer;
+function notify(text) {
+  byId('toast').textContent = text;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => byId('toast').textContent = '', 2600);
+}
+const roles = {
+  paper:'Paper', surface:'Surface', ink:'Ink', muted:'Muted', line:'Line', edge:'Control',
+  primary:'Primary', 'on-primary':'On primary', action:'Action ink', soft:'Tint', accent:'Amber', 'on-accent':'On amber', danger:'Red'
+};
+function palette() {
+  const style = getComputedStyle(document.documentElement);
+  byId('palette').replaceChildren();
+  for (const [key, label] of Object.entries(roles)) {
+    const value = style.getPropertyValue('--' + key).trim();
+    const button = document.createElement('button');
+    button.className = 'swatch';
+    button.innerHTML = '<span class="chip" style="background:'+value+'"></span>'+label+'<code>'+value+'</code>';
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        notify(label + ' copied · ' + value);
+      } catch {
+        window.prompt('Copy ' + label, value);
+      }
+    };
+    byId('palette').append(button);
+  }
+}
+byId('theme').onclick = () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  byId('theme').textContent = dark ? 'Light mode' : 'Dark mode';
+  palette();
+};
+palette();
+const samples = [
+  ['Page title','36 / 44 · Display 400','Time to read',36,44,400,true],
+  ['Scripture','22 / 36 · Body 400','The LORD is my shepherd; I shall not want.',22,36,400],
+  ['Section title','20 / 26 · Display 400','Daily reading',20,26,400,true],
+  ['Body','16 / 24 · Body 400','You left off at John 3:16.',16,24,400],
+  ['Action','15 / 22 · Body 600','Continue reading',15,22,600],
+  ['Supporting text','14 / 20 · Body 400','3 minutes until you can end the session.',14,20,400],
+  ['Navigation','12 / 16 · Body 600','Insights',12,16,600]
+];
+for (const [label, spec, copy, size, height, weight, display] of samples) {
+  byId('samples').insertAdjacentHTML('beforeend','<div class="spec"><div>'+label+'<small>'+spec+'</small></div><div style="font-size:'+size+'px;line-height:'+height+'px;font-weight:'+weight+(display?';font-family:var(--display)':'')+'">'+copy+'</div></div>');
+}
+const icons = {
+  Home:['home-01','M3 10 12 3l9 7v10H3ZM10 20v-6h4v6'],
+  Bible:['book-open-01','M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'],
+  Insights:['chart-bar-line','M3 3v18h18M8 16V9m5 7V4m5 12v-5'],
+  Settings:['settings-01','M3 7h7m4 0h7M3 17h11m4 0h3M10 5h4v4h-4zM14 15h4v4h-4z'],
+  Search:['search-01','M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'],
+  Time:['clock-01','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'],
+  Apps:['grid-view','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
+  Reminders:['notification-01','M4 17h16l-2-5V9a6 6 0 0 0-12 0v3zM10 20q2 2 4 0'],
+  Privacy:['lock-password','M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3'],
+  Text:['text-font','M2 19 8 4l6 15M4 14h8m2 5 4-10 4 10m-6-4h4'],
+  Back:['arrow-left-01','M20 12H4m7-7-7 7 7 7'],
+  Done:['tick-02','M3 12l6 6L21 6']
+};
+function icon(name) {
+  return '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="'+icons[name][1]+'"/></svg></span>';
+}
+for (const [name,[slug]] of Object.entries(icons)) {
+  byId('glyphs').insertAdjacentHTML('beforeend','<div class="glyph">'+icon(name)+name+'<code>'+slug+'</code></div>');
+}
+for (const name of ['Home','Bible','Insights','Settings']) {
+  const tab = document.createElement('button');
+  tab.innerHTML = icon(name)+name;
+  tab.setAttribute('aria-pressed',name==='Home');
+  tab.onclick = () => selectButton(tab);
+  byId('tabs').append(tab);
+}
+for (const button of document.querySelectorAll('[data-icon]')) {
+  button.insertAdjacentHTML('afterbegin',icon(button.dataset.icon));
+}
+const slots = [...document.querySelectorAll('.icon')];
+const names = Object.keys(icons);
+const gallery = [...byId('glyphs').children].map(node => node.querySelector('.icon'));
+const iconMap = new Map(gallery.map((node,i) => [node,names[i]]));
+for (const node of slots) {
+  const parent = node.parentElement;
+  const name = iconMap.get(node) || parent.dataset.icon || parent.textContent.trim();
+  const slug = icons[name][0];
+  const img = new Image(24,24);
+  img.onload = () => {
+    node.replaceChildren();
+    node.style.backgroundColor = 'currentColor';
+    node.style.mask = 'url("'+img.src+'") center / contain no-repeat';
+    updateIconStatus();
+  };
+  img.src = 'https://api.iconify.design/hugeicons/'+slug+'.svg';
+}
+function updateIconStatus() {
+  const loaded = gallery.filter(node => !node.childElementCount).length;
+  byId('iconStatus').textContent = loaded+' of 12 Hugeicons previews loaded via Iconify. '+(loaded<12?'Other symbols use local outline previews.':'Use the Flutter package for the app.');
+}
+function selectButton(button) {
+  for (const item of button.parentElement.children) item.setAttribute('aria-pressed',item===button);
+}
+const preview = byId('minutes');
+let released = false;
+let readingSize = 22;
+function time(steps) {
+  if (steps===1) return '30 seconds';
+  const minutes = Math.floor(steps/2);
+  return minutes + (minutes===1?' minute':' minutes') + (steps%2?' 30 seconds':'');
+}
+function showSession() {
+  const steps = Number(preview.value);
+  const halfway = Number(preview.max)/2;
+  const complete = steps===halfway*2;
+  const canEnd = steps>=halfway;
+  const finished = complete || released;
+  byId('progress').textContent = time(steps)+' read · '+time(halfway*2)+' goal';
+  byId('goalHint').textContent = 'You can end your session after '+time(halfway)+' of reading.';
+  byId('fill').style.width = steps/Number(preview.max)*100+'%';
+  byId('state').textContent = finished?'Apps available':'Selected apps paused';
+  byId('message').textContent = complete?'Goal reached':released?'Session ended':canEnd?'You can finish here':'Time to read';
+  byId('detail').textContent = finished?'Your apps are available for the rest of today.':canEnd?
+    'End the session now or read for another '+time(halfway*2-steps)+' to reach your goal.':
+    'Read for '+time(halfway-steps)+' more to use your selected apps again.';
+  byId('end').disabled = !canEnd;
+  byId('end').hidden = finished;
+  byId('emergency').hidden = finished || !canEnd;
+}
+preview.oninput = () => { released = false; showSession(); };
+for (const option of byId('durations').children) {
+  option.onclick = () => {
+    selectButton(option);
+    preview.max = parseInt(option.textContent)*2;
+    preview.value = 0;
+    preview.oninput();
+  };
+}
+function updateSelection() {
+  const count = byId('apps').querySelectorAll(':checked').length;
+  byId('selection').textContent = count ? count+(count===1?' app selected':' apps selected'):'Choose at least one app.';
+  byId('save').disabled = !count;
+}
+for (const app of ['Instagram','TikTok','YouTube']) {
+  byId('apps').insertAdjacentHTML('beforeend','<label class="row"><input type="checkbox" checked>'+app+'</label>');
+}
+byId('apps').onchange = updateSelection;
+byId('search').oninput = event => {
+  for (const row of byId('apps').children) row.hidden = !row.textContent.toLowerCase().includes(event.target.value.toLowerCase().trim());
+};
+updateSelection();
+function jump(id) { byId(id).scrollIntoView({block:'center'}); }
+byId('save').onclick = () => {
+  jump('patterns');
+  notify(byId('selection').textContent+' · '+time(Number(preview.max))+' daily goal');
+};
+byId('edit').onclick = () => {jump('durations');byId('durations').querySelector('[aria-pressed=true]').focus();};
+for (const id of ['continue','read','open']) {
+  byId(id).onclick = () => {jump('reader');preview.focus({preventScroll:true});};
+}
+for (const id of ['emergency','end']) {
+  byId(id).onclick = () => {
+    if (id!=='end' && !confirm('End this preview session immediately?')) return;
+    released = true;
+    showSession();
+    jump('patterns');
+  };
+}
+byId('reset').onclick = () => {preview.value=0;preview.oninput();};
+for (const id of ['larger','smaller']) {
+  byId(id).onclick = () => {
+    readingSize = Math.max(16,Math.min(36,readingSize+(id==='larger'?2:-2)));
+    byId('reader').style.setProperty('--reading',readingSize+'px');
+    byId('larger').disabled = readingSize===36;
+    byId('smaller').disabled = readingSize===16;
+  };
+}
+showSession();
+for (const [size,label] of [[4,'Related text'],[8,'Icon and label'],[12,'Control gap'],[16,'Mobile gutter'],[24,'Card padding'],[32,'Section gap'],[48,'Minimum touch target']]) {
+  byId('spacing').insertAdjacentHTML('beforeend','<div class="row"><span style="width:'+size+'px;height:10px;background:var(--primary)"></span><code>'+size+'</code>'+label+'</div>');
+}
+const rules = [
+  ['Setup and permissions','Ask one question per step. Show the selected time and halfway point before opening Android settings. Keep reader-only access visible.'],
+  ['Home and insights','Show reading and app use separately. Pair each bar with a numeric label. Count full goals towards a streak and label partial days in words.'],
+  ['Bible and search','Centre one reading column, up to 640 dp wide. Use a 20 dp reading margin. Let type scale with the phone. Preserve the passage when changing translations.'],
+  ['Interruption and recovery','Name the paused apps and the time left. Show Emergency exit at halfway. When tracking fails, state what stopped and offer one recovery action.'],
+  ['Settings and updates','Use labelled rows with current values. Explain when changes take effect. Confirm deletion and give the cancel action equal space.'],
+  ['Download website','Use the same palette and type. Keep the Android download, supported version and file size together. Stack columns on narrow screens.']
+];
+for (const [name,description] of rules) {
+  byId('rules').insertAdjacentHTML('beforeend','<div class="spec"><strong>'+name+'</strong><p>'+description+'</p></div>');
+}
+</script>
+</body>
+</html>
