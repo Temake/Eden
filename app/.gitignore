@@ -1,0 +1,9 @@
+﻿.dart_tool/
+build/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+assets/fonts/*.ttf
+assets/fonts/*-OFL.txt
+android/local.properties
+android/.gradle/
