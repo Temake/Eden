@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Eden for Android · Private preview</title>
+<style>
+@font-face{font-family:Hanken;src:url(../app/assets/fonts/HankenGrotesk.ttf)}
+@font-face{font-family:Playfair;src:url(../app/assets/fonts/PlayfairDisplay.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9f4;color:#142013;font:17px/1.55 Hanken,Arial,sans-serif}
+main{width:min(960px,92%);margin:32px auto}
+header,article{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{margin-bottom:24px;color:#20651a}
+strong,h1,h2{font:400 32px/1.15 Playfair,Georgia,serif;margin:0}
+article{background:#102314;color:#f5fff2;border-radius:28px;padding:clamp(24px,5vw,64px)}
+h1{font-size:clamp(42px,6vw,70px);letter-spacing:-.035em}
+article p{max-width:38ch;color:#cee1cb}
+aside{background:#fff;color:#142013;border-radius:20px;padding:24px;width:min(100%,360px);flex-shrink:0}
+aside p{color:#4d604c}
+h2{font-size:24px}
+a{color:#20651a}
+a[download]{display:block;background:#39ff14;color:#0d2109;border-radius:12px;text-align:center;padding:14px;font-weight:700;text-decoration:none;border:1px solid #20651a}
+a[hidden]{display:none}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+details{border-bottom:1px solid #d9e4d6}
+section{margin:24px 0}
+code{overflow-wrap:anywhere}
+@media(max-width:760px){article{display:block}aside{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Eden</strong> Private preview</header>
+<article>
+<div>
+<h1>Time to read.</h1>
+<p>Choose which apps tend to hold your attention. When your time is up, Eden brings you back to your Bible.</p>
+<p>Read the King James Version or World English Bible offline. No account required.</p>
+</div>
+<aside>
+<h2>Android 10 or later</h2>
+<p id="version">The signed APK is being prepared.</p>
+<a id="apk" hidden download>Download Eden for Android</a>
+<details id="verify" hidden><summary>SHA-256 checksum</summary><code id="checksum"></code></details>
+</aside>
+</article>
+<section>
+<details open><summary>What to try</summary>
+<p>Choose a one-minute plan and two apps. Spend 25 seconds in one and 35 seconds in the other. Open the Bible when prompted. At 30 seconds of reading, you can end the session or continue to a full minute.</p>
+<p>Search for Psalm 23:2, switch translations and reopen Eden in airplane mode. Look for your saved verse in the reader.</p></details>
+<details><summary>Install or update</summary>
+<p>Open the APK on your Android phone. If prompted, allow installation from this browser, tap Install and turn that permission off again afterwards. Install future previews over this version to keep your reading history.</p>
+<p>This build includes offline search, a daily reading timer, app prompts, reading history and next-day plan changes.</p></details>
+<details><summary>Permissions and privacy</summary>
+<p>Select Just open the Bible to read without app monitoring. Usage access lets Eden count time in the apps you select. Display over other apps enables reading prompts. Notifications provide reminders where overlays are unavailable.</p>
+<p>Reading progress and app totals stay on your phone. Stop tracking or delete your Eden data in Settings. Use Emergency exit to restore access for the day.</p></details>
+<details><summary>Help and feedback</summary>
+<p>If you miss a prompt, check tracking status in Settings and verify notification access. Tell the person who shared this build your phone model, Android version, and the steps that triggered the issue.</p></details>
+</section>
+</main>
+<script src="release.js"></script>
+<script>
+const release = window.edenRelease;
+if (release) {
+  const link = document.getElementById('apk');
+  link.href = release.file;
+  link.hidden = false;
+  document.getElementById('version').textContent =
+    'Version ' + release.version + ' · Build ' + release.build + ' · ' + release.size + ' MB';
+  document.getElementById('verify').hidden = false;
+  document.getElementById('checksum').textContent = release.sha256;
+}
+</script>
+</body>
+</html>

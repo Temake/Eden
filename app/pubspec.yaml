@@ -1,0 +1,28 @@
+name: eden
+description: Eden Bible reading companion
+publish_to: none
+version: 0.9.1+10
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  hugeicons: 4.5.0
+  material_ui: ^1.14.0
+  shared_preferences: ^2.5.6
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Hanken Grotesk
+      fonts:
+        - asset: assets/fonts/HankenGrotesk.ttf
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay.ttf
+  assets:
+    - assets/bible/
+    - assets/fonts/HankenGrotesk-OFL.txt
+    - assets/fonts/PlayfairDisplay-OFL.txt
