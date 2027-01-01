@@ -1,7 +1,7 @@
 name: eden
 description: Eden Bible reading companion
 publish_to: none
-version: 0.9.1+10
+version: 0.9.2+11
 environment:
   sdk: ">=3.6.0 <4.0.0"
 dependencies:

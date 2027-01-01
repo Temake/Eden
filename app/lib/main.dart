@@ -624,6 +624,22 @@ class _ShellState extends State<Shell> {
               value: widget.dark,
               onChanged: widget.changeTheme,
             ),
+            if (plan != null) ...[
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Daily reading reminder'),
+                subtitle: const Text(
+                    'Around 8 PM if you haven’t read in Eden today.'),
+                value: plan!.state['dailyReminder'] != false,
+                onChanged: (enabled) => plan!.run('dailyReminder', enabled),
+              ),
+              if (plan!.state['dailyReminder'] != false &&
+                  plan!.state['dailyAllowed'] == false)
+                TextButton(
+                  onPressed: () => plan!.run('permission', 'alerts'),
+                  child: const Text('Allow notifications for daily reminders'),
+                ),
+            ],
             if (simulation)
               const Text(
                   'Simulation uses sample apps. Time moves only when you add seconds. A new day keeps your app choices.'),

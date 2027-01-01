@@ -1,4 +1,4 @@
-param([int]$BuildNumber = 10)
+param([int]$BuildNumber = 11)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $env:LOCALAPPDATA 'EdenPreviewSigning'
 $key = Join-Path $root 'eden.p12'

@@ -88,6 +88,7 @@ class MainActivity : FlutterActivity() {
         if (started > 0 && elapsed in 1..30000 && plan.contains("minutes")) {
             val goal = plan.getInt("minutes", 1) * 60000L
             val credit = plan.getLong("read", 0) + minOf(elapsed, sinceMidnight)
+            if (plan.getLong("read", 0) == 0L && credit > 0L) DailyReminder.clear(this)
             val editor = plan.edit().putLong("read", credit)
             if (credit >= goal) editor.putBoolean("released", true)
             editor.apply()
@@ -100,6 +101,7 @@ class MainActivity : FlutterActivity() {
         resumed = true
         resetDate()
         updateReading()
+        DailyReminder.sync(this)
         // Reopen an enabled plan after a process restart or an APK update.
         // Stopped plans and reader-only mode always require explicit setup.
         if (!MonitoringService.running && plan.getBoolean("enabled", false) &&
@@ -159,6 +161,10 @@ class MainActivity : FlutterActivity() {
             "used" to plan.getLong("used", 0),
             "usage" to usageGranted,
             "overlay" to Settings.canDrawOverlays(this),
+            "dailyReminder" to plan.getBoolean("dailyReminder", true),
+            "dailyAllowed" to getSystemService(NotificationManager::class.java).let {
+                it.areNotificationsEnabled() && it.getNotificationChannel("evening")?.importance != NotificationManager.IMPORTANCE_NONE
+            },
             "alerts" to alertsGranted,
             "openReader" to reader
         )
@@ -197,11 +203,17 @@ class MainActivity : FlutterActivity() {
                     "history" -> result.success(plan.all.entries
                         .filter { it.key.startsWith("day.") }
                         .sortedByDescending { it.key }.map { it.value.toString() })
+                    "dailyReminder" -> {
+                        plan.edit().putBoolean("dailyReminder", call.arguments == true).apply()
+                        DailyReminder.sync(this)
+                        result.success(snapshot())
+                    }
                     "delete" -> {
                         reading = false
                         started = 0L
                         stopService(service)
                         plan.edit().clear().apply()
+                        DailyReminder.sync(this)
                         result.success(snapshot())
                     }
                     "save" -> {
@@ -228,6 +240,7 @@ class MainActivity : FlutterActivity() {
                             editor.putBoolean("released", credit >= minutes * 60000L)
                         }
                         editor.putBoolean("enabled", enable).apply()
+                        DailyReminder.sync(this)
                         if (enable && !MonitoringService.running) startForegroundService(service)
                         if (!enable) stopService(service)
                         result.success(snapshot())

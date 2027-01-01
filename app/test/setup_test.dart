@@ -18,6 +18,8 @@ void main() {
       'usage': false,
       'alerts': false,
       'overlay': false,
+      'dailyAllowed': false,
+      'dailyReminder': true,
     };
     messenger.setMockMethodCallHandler(AndroidPlan.channel, (call) async {
       switch (call.method) {
@@ -32,6 +34,9 @@ void main() {
             'enabled': data['enable'],
             'active': data['enable'],
           });
+          return state;
+        case 'dailyReminder':
+          state['dailyReminder'] = call.arguments;
           return state;
         case 'state':
           return state;
@@ -58,6 +63,13 @@ void main() {
     expect(find.text('Psalms 23 · KJV'), findsOneWidget);
     expect(state['enabled'], false);
     await tap('Settings');
+    final allow = find.text('Allow notifications for daily reminders');
+    expect(allow, findsOneWidget);
+    await tap('Daily reading reminder');
+    expect(state['dailyReminder'], false);
+    expect(allow, findsNothing);
+    await tap('Daily reading reminder');
+    expect(state['dailyReminder'], true);
     await tap('Set up reminders');
     await tap('15 min');
     await tap('Choose apps');
